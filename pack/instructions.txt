@@ -1,0 +1,192 @@
+PCS Cadmus with MUNIX V.3
+=========================
+
+What it is
+----------
+PCS, a Munich company, built the Cadmus workstations in the 1980s:
+Unix machines with a Motorola 68020 and DEC's QBUS. Their Unix was
+MUNIX, an AT&T System V with PCS changes. This is MUNIX V.3-3.1, 32 bit
+(kernel of July 1988, system of August 1988).
+
+No emulator ran this machine before. This pack uses a new MAME driver:
+the 68020, PCS's own MMU, the console serial controller, the Spectra
+Logic disk and the TS11 tape. The system was installed with its own
+installer from the original distribution tape.
+
+The console is a serial terminal: the MAME window (green letters on
+black). The system speaks German, as sold in Germany (messages, dates
+and some questions).
+
+Everything is inside this folder. Nothing needs installing.
+
+
+Starting it
+-----------
+1. Double click start-cadmus.bat.
+
+2. TWO windows open:
+   - a black command window titled
+     "PCS Cadmus - MUNIX V.3 (keep this window open)";
+   - MAME's window, which is the Cadmus terminal.
+   DO NOT TYPE ANYTHING until "Console Login:" appears.
+
+3. The terminal shows, in this order (times from the moment MAME's
+   window opens):
+
+   a) At once, the ROM monitor:
+
+        BMT timeout
+
+        Minitor-32 1.2 (11 Sep 86)
+        Serial Number 9179, Ethernet address 080027009179
+        Autoboot - Hit any key to break
+
+      DO NOT PRESS ANY KEY: a key cancels the automatic boot (see
+      "If it stays in the monitor" below).
+
+   b) At 21 seconds the monitor loads the system from disk:
+
+        Console is on SCO
+        l sw/unix
+        MUNIX V.3/32 version = 'V.3-3.1' release = 'Jun 88'
+
+   c) At 31 to 40 seconds:
+
+        cadmus (this is MUNIX V.3-3.1,  25-Aug-88)
+        Console Login:
+
+
+Messages that look like errors and ARE NOT
+------------------------------------------
+  BMT timeout
+      NOT AN ERROR. The monitor looks for a PCS graphics display (BMT)
+      that this machine does not have, and goes on.
+
+  time stored on disk (...) greater than time from clock chip (...)
+      NOT AN ERROR. The disk keeps the last time the system saw; when
+      it is later than the clock, the system says so and goes on.
+
+  fsstat: root file system needs checking
+  Das root-Dateisystem (/dev/sw0.0) wird wegen moeglicher Fehler
+  geprueft.
+      NOT AN ERROR. Only after a shutdown that was not clean. The
+      system checks and repairs the disk by itself, without asking,
+      and goes on to "Console Login:".
+
+  The date says 1998
+      NOT AN ERROR. MUNIX only takes two digit years from 1970, so the
+      clock hands it a year between 1970 and 1999 with the same
+      calendar as the current one (same weekdays). The time is German
+      time (MEZ).
+
+  English sayings when logging in (for example "Getty's Reminder")
+      NOT AN ERROR. That is the system's "fortune" program, with a
+      different saying each time.
+
+
+Logging in
+----------
+At "Console Login:" type: root
+and press Enter.
+
+At "Password:" type: cadmus
+and press Enter. (The password is not shown while typed.)
+
+A saying follows, then the prompt:
+
+      #
+
+Wait for each prompt before typing: input typed while the system is
+still printing can be lost.
+
+
+Things to try
+-------------
+   ls /              the root directory
+   ls /usr/bin       more programs
+   df                free disk space
+   ps -ef            the processes (sched, init, cron...)
+   date              the date, in German
+   uname -a          system name and version
+   cal 12 1988       a calendar
+   banner Hello      big letters
+   factor 1988       prime factors
+   ls /usr/games     text games: try  /usr/games/wump
+                     (hunt the wumpus; Ctrl+C to leave)
+
+There is also a C compiler (cc) and the ed editor.
+
+
+Shutting down (IMPORTANT, to keep the disk sound)
+-------------------------------------------------
+1. At the  #  prompt type: cd /; /etc/shutdown 0
+   and press Enter.
+
+2. After a second it asks:
+
+      Do you want to continue the shutdown? (y or n):
+
+   Type: y
+   and press Enter.
+
+3. After 13 seconds:
+
+      INIT: SINGLE USER MODE
+
+   and below it the  #  prompt. WAIT for that  #  before typing:
+   anything typed earlier is lost.
+
+4. Type: /etc/syshalt
+   and press Enter.
+
+5. After 4 seconds:
+
+      NOTICE: system shutdown successful
+
+   and after 21 more the ROM monitor comes back, with its prompt:
+
+      <-
+
+6. Now close MAME's window with the X in its corner. The black window
+   closes by itself.
+
+"system shutdown successful" IS NOT AN ERROR: it is the normal
+shutdown. The machine does not switch itself off; close the window.
+
+
+If it stays in the monitor (prompt  <-  )
+-----------------------------------------
+If a key was pressed during the boot, the monitor does not load the
+system and stays at the  <-  prompt. Type: l sw/unix
+and press Enter. The system boots as usual.
+
+
+If it hangs
+-----------
+1. Close MAME's window with the X.
+2. Start again with start-cadmus.bat. The system checks the disk by
+   itself (see the messages above).
+
+If it still does not reach "Console Login:", restore the disk (below).
+
+
+Restoring the clean disk
+------------------------
+The disk folder holds a backup copy: munix.7z.
+1. Close MAME's window.
+2. Delete disk\munix.chd.
+3. Open disk\munix.7z with 7-Zip and extract munix.chd into the same
+   disk folder.
+The disk is back as delivered.
+
+
+What is in the folder
+---------------------
+   start-cadmus.bat          the launcher
+   mame\cadmus.exe           MAME (this machine only), with the new
+                             Cadmus driver
+   roms\cadmus\              the MINITOR-32 monitor ROM
+   disk\munix.chd            131 MB hard disk with MUNIX installed
+                             (a Fujitsu M2322, PCS's "WD82")
+   disk\munix.7z             backup of the disk
+   ini\ui.ini                hides MAME's red warning page

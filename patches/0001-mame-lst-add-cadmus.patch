@@ -1,0 +1,14 @@
+diff --git a/src/mame/mame.lst b/src/mame/mame.lst
+index cdd3247d..fb2eaace 100644
+--- a/src/mame/mame.lst
++++ b/src/mame/mame.lst
+@@ -37926,6 +37926,9 @@ blazlaz
+ keith
+ paclandp
+ 
++@source:pcs/cadmus.cpp
++cadmus
++
+ @source:philips/cdi.cpp
+ cdi490a
+ cdi910

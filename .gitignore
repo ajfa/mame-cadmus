@@ -1,0 +1,7 @@
+/mame/
+/roms/
+/work/
+*.chd
+*.tap
+*.7z
+__pycache__/
