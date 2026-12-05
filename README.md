@@ -129,3 +129,7 @@ a screenshot of each stage.
 
 BSD-3-Clause, the license of MAME's drivers. See `LICENSE`, and `NOTICE.md` for the
 material that is not part of this repository.
+
+## AI assistance
+
+Written with the help of Claude (Anthropic).
